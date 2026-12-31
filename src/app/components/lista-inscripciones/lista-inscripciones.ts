@@ -15,4 +15,8 @@ export class ListaInscripciones {
     return this.servicioInscripciones.obtenerInscripciones();
   }
 
+  eliminarInscripcion(id: number): void {
+    this.servicioInscripciones.eliminarInscripcion(id);
+  }
+
 }

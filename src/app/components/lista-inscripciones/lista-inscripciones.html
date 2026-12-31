@@ -15,18 +15,27 @@
             <th>Teléfono</th>
             <th>Curso</th>
             <th>Modalidad</th>
+            <th>Acciones</th>
           </tr>
         </thead>
 
         <tbody>
           @for (inscripcion of obtenerInscripciones(); track inscripcion.id) {
             <tr>
-              <td>{{ inscripcion.nombre }} {{ inscripcion.apellidos }}</td>
-              <td>{{ inscripcion.dni }}</td>
-              <td>{{ inscripcion.email }}</td>
-              <td>{{ inscripcion.telefono }}</td>
-              <td>{{ inscripcion.curso }}</td>
-              <td>{{ inscripcion.modalidad }}</td>
+                <td>{{ inscripcion.nombre }} {{ inscripcion.apellidos }}</td>
+                <td>{{ inscripcion.dni }}</td>
+                <td>{{ inscripcion.email }}</td>
+                <td>{{ inscripcion.telefono }}</td>
+                <td>{{ inscripcion.curso }}</td>
+                <td>{{ inscripcion.modalidad }}</td>
+                <td>
+                    <button
+                    class="btn btn-sm btn-outline-danger"
+                    (click)="eliminarInscripcion(inscripcion.id)"
+                    >
+                    Eliminar
+                    </button>
+                </td>
             </tr>
           }
         </tbody>
