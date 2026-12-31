@@ -1,1 +1,43 @@
-<p>lista-inscripciones works!</p>
+<div class="mt-4">
+
+  <h3 class="mb-4">Inscripciones realizadas</h3>
+
+  @if (obtenerInscripciones().length > 0) {
+
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+
+        <thead class="table-primary">
+          <tr>
+            <th>Nombre y apellidos</th>
+            <th>DNI</th>
+            <th>Correo electrónico</th>
+            <th>Teléfono</th>
+            <th>Curso</th>
+            <th>Modalidad</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (inscripcion of obtenerInscripciones(); track inscripcion.id) {
+            <tr>
+              <td>{{ inscripcion.nombre }} {{ inscripcion.apellidos }}</td>
+              <td>{{ inscripcion.dni }}</td>
+              <td>{{ inscripcion.email }}</td>
+              <td>{{ inscripcion.telefono }}</td>
+              <td>{{ inscripcion.curso }}</td>
+              <td>{{ inscripcion.modalidad }}</td>
+            </tr>
+          }
+        </tbody>
+
+      </table>
+    </div>
+
+  } @else {
+    <div class="alert alert-info">
+      Todavía no hay inscripciones registradas.
+    </div>
+  }
+
+</div>

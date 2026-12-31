@@ -1,25 +1,24 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { Inscripcion } from '../models/inscripcion';
 
 @Injectable({
   providedIn: 'root'
 })
-
 export class Inscripciones {
 
-  private inscripciones: Inscripcion[] = [];
+  private inscripciones = signal<Inscripcion[]>([]);
 
   obtenerInscripciones(): Inscripcion[] {
-    return this.inscripciones;
+    return this.inscripciones();
   }
 
   agregarInscripcion(inscripcion: Inscripcion): void {
-    this.inscripciones.push(inscripcion);
+    this.inscripciones.update(lista => [...lista, inscripcion]);
   }
 
   eliminarInscripcion(id: number): void {
-    this.inscripciones = this.inscripciones.filter(
-      inscripcion => inscripcion.id !== id
+    this.inscripciones.update(lista =>
+      lista.filter(inscripcion => inscripcion.id !== id)
     );
   }
 

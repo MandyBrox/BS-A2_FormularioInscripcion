@@ -1,9 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Inscripciones } from '../../services/inscripciones';
 
 @Component({
-  imports: [],
   selector: 'app-lista-inscripciones',
-  styleUrl: './lista-inscripciones.css',
+  imports: [],
   templateUrl: './lista-inscripciones.html',
+  styleUrl: './lista-inscripciones.css',
 })
-export class ListaInscripciones {}
+export class ListaInscripciones {
+
+  private servicioInscripciones = inject(Inscripciones);
+
+  obtenerInscripciones() {
+    return this.servicioInscripciones.obtenerInscripciones();
+  }
+
+}
