@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
+import { Inscripciones } from '../../services/inscripciones';
+import { Inscripcion } from '../../models/inscripcion';
 
 function validarDni(control: any) {
   const dni = control.value?.toUpperCase();
@@ -52,6 +54,7 @@ function validarEdad(control: any) {
 })
 export class FormularioInscripcion {
   private fb = inject(FormBuilder);
+  private servicioInscripciones = inject(Inscripciones);
 
   formulario = this.fb.group({
     nombre: ['', Validators.required],
@@ -64,5 +67,36 @@ export class FormularioInscripcion {
     modalidad: ['', Validators.required],
     condiciones: [false, Validators.requiredTrue]
   });
+
+  inscripcionEnviada: Inscripcion | null = null;
+
+  enviarFormulario(): void {
+    if (this.formulario.invalid) {
+      this.formulario.markAllAsTouched();
+      return;
+    }
+
+    const nuevaInscripcion: Inscripcion = {
+      id: Date.now(),
+      nombre: this.formulario.value.nombre!,
+      apellidos: this.formulario.value.apellidos!,
+      dni: this.formulario.value.dni!,
+      email: this.formulario.value.email!,
+      telefono: this.formulario.value.telefono!,
+      fechaNacimiento: this.formulario.value.fechaNacimiento!,
+      curso: this.formulario.value.curso!,
+      modalidad: this.formulario.value.modalidad!
+    };
+
+    this.servicioInscripciones.agregarInscripcion(nuevaInscripcion);
+
+    this.inscripcionEnviada = nuevaInscripcion;
+
+    this.formulario.reset();
+  }
+
+  cerrarModal(): void {
+    this.inscripcionEnviada = null;
+  }
 
 }

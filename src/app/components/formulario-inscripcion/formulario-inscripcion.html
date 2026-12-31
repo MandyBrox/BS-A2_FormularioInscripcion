@@ -3,7 +3,7 @@
 
     <h3 class="card-title mb-4">Datos personales</h3>
 
-    <form [formGroup]="formulario">
+    <form [formGroup]="formulario" (ngSubmit)="enviarFormulario()">
 
       <div class="row g-3">
 
@@ -231,5 +231,54 @@
 
       </div>
     </form>
+
+    @if (inscripcionEnviada) {
+    <div class="modal fade show d-block" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">¡Inscripción realizada!</h5>
+            <button type="button" class="btn-close btn-close-white" aria-label="Cerrar" (click)="cerrarModal()"></button>
+            </div>
+
+            <div class="modal-body">
+            <p>Estos son los datos de tu inscripción:</p>
+
+            <ul class="list-group">
+                <li class="list-group-item">
+                <strong>Nombre:</strong> {{ inscripcionEnviada.nombre }} {{ inscripcionEnviada.apellidos }}
+                </li>
+                <li class="list-group-item">
+                <strong>DNI:</strong> {{ inscripcionEnviada.dni }}
+                </li>
+                <li class="list-group-item">
+                <strong>Correo:</strong> {{ inscripcionEnviada.email }}
+                </li>
+                <li class="list-group-item">
+                <strong>Teléfono:</strong> {{ inscripcionEnviada.telefono }}
+                </li>
+                <li class="list-group-item">
+                <strong>Curso:</strong> {{ inscripcionEnviada.curso }}
+                </li>
+                <li class="list-group-item">
+                <strong>Modalidad:</strong> {{ inscripcionEnviada.modalidad }}
+                </li>
+            </ul>
+            </div>
+
+            <div class="modal-footer">
+            <button type="button" class="btn btn-primary" (click)="cerrarModal()">
+                Aceptar
+            </button>
+            </div>
+
+        </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop fade show"></div>
+    }
+
   </div>
 </div>
