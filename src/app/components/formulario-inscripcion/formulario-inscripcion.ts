@@ -55,6 +55,7 @@ function validarEdad(control: any) {
 export class FormularioInscripcion {
   private fb = inject(FormBuilder);
   private servicioInscripciones = inject(Inscripciones);
+  mostrarAlerta = false;
 
   formulario = this.fb.group({
     nombre: ['', Validators.required],
@@ -90,6 +91,8 @@ export class FormularioInscripcion {
 
     this.servicioInscripciones.agregarInscripcion(nuevaInscripcion);
 
+    this.mostrarAlerta = true;
+
     this.inscripcionEnviada = nuevaInscripcion;
 
     this.formulario.reset();
@@ -97,6 +100,7 @@ export class FormularioInscripcion {
 
   cerrarModal(): void {
     this.inscripcionEnviada = null;
+    this.mostrarAlerta = false;
   }
 
 }

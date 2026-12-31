@@ -3,6 +3,19 @@
 
     <h3 class="card-title mb-4">Datos personales</h3>
 
+    @if (mostrarAlerta) {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <strong>¡Inscripción realizada!</strong>
+            Los datos se han guardado correctamente.
+            <button
+            type="button"
+            class="btn-close"
+            aria-label="Cerrar"
+            (click)="mostrarAlerta = false"
+            ></button>
+        </div>
+    }
+
     <form [formGroup]="formulario" (ngSubmit)="enviarFormulario()">
 
       <div class="row g-3">
