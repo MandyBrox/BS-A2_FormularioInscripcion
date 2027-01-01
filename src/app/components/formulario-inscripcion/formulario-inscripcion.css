@@ -1,0 +1,42 @@
+.tarjeta-formulario {
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(36, 59, 83, 0.08);
+}
+
+.tarjeta-formulario .card-body {
+  padding: 2rem;
+}
+
+.tarjeta-formulario .card-title {
+  color: #243b53;
+  font-weight: 600;
+}
+
+.btn-enviar {
+  background-color: #243b53;
+  color: white;
+  border: 1px solid #243b53;
+  transition: background-color 0.2s ease;
+}
+
+.btn-enviar:hover:not(:disabled) {
+  background-color: #1b2e42;
+  border-color: #1b2e42;
+}
+
+.btn-enviar:disabled {
+  background-color: #91a8bd;
+  border-color: #91a8bd;
+  color: white;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.cabecera-modal {
+  background-color: #243b53;
+  padding: 1.25rem 1.5rem;
+}
+
+.cabecera-modal .modal-title {
+  font-weight: 600;
+}

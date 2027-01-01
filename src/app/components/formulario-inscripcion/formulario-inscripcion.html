@@ -1,4 +1,4 @@
-<div class="card shadow-sm border-0">
+<div class="card tarjeta-formulario border-0">
   <div class="card-body p-4">
 
     <h3 class="card-title mb-4">Datos personales</h3>
@@ -237,7 +237,7 @@
         </div>
 
         <div class="col-12">
-          <button type="submit" class="btn btn-primary" [disabled]="formulario.invalid">
+          <button type="submit" class="btn btn-enviar" [disabled]="formulario.invalid">
             Enviar inscripción
           </button>
         </div>
@@ -250,9 +250,18 @@
         <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
 
-            <div class="modal-header bg-primary text-white">
-            <h5 class="modal-title">¡Inscripción realizada!</h5>
-            <button type="button" class="btn-close btn-close-white" aria-label="Cerrar" (click)="cerrarModal()"></button>
+            <div class="modal-header cabecera-modal text-white">
+                <div>
+                    <h5 class="modal-title mb-1">¡Inscripción realizada!</h5>
+                    <small>Tu plaza se ha registrado correctamente</small>
+                </div>
+
+                <button
+                    type="button"
+                    class="btn-close btn-close-white"
+                    aria-label="Cerrar"
+                    (click)="cerrarModal()"
+                ></button>
             </div>
 
             <div class="modal-body">
@@ -281,7 +290,7 @@
             </div>
 
             <div class="modal-footer">
-            <button type="button" class="btn btn-primary" (click)="cerrarModal()">
+            <button type="button" class="btn btn-enviar" (click)="cerrarModal()">
                 Aceptar
             </button>
             </div>

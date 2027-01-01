@@ -1,0 +1,27 @@
+.tabla-inscripciones {
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: white;
+}
+
+.tabla-inscripciones thead th {
+  background-color: #243b53;
+  color: white;
+  font-weight: 500;
+  padding: 14px;
+  white-space: nowrap;
+}
+
+.tabla-inscripciones tbody td {
+  padding: 12px;
+  color: #334155;
+}
+
+.tabla-inscripciones tbody tr:hover td {
+  background-color: #edf3f8;
+}
+
+h3 {
+  color: #243b53;
+  font-weight: 600;
+}
